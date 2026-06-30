@@ -311,6 +311,10 @@ export default {
   min-height: var(--drawer-header-height);
 }
 
+.k-modules-list.dense .k-module-header {
+  min-height: var(--field-input-height);
+}
+
 .k-module-title {
   grid-column: title;
   display: flex;
@@ -363,6 +367,10 @@ export default {
   margin-block: 0.65em;
   font-size: var(--text-font-size);
   line-height: var(--text-line-height);
+}
+
+.k-modules-list.dense .k-module-name {
+  margin-block: 0.5em;
 }
 
 .k-module-name small {

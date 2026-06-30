@@ -6,7 +6,7 @@
     <k-empty v-else-if="!modules.length" icon="box" @click="add()">
       {{ empty }}
     </k-empty>
-    <k-draggable v-else :list="modules" :options="dragOptions" @sort="onSort" class="k-modules-list">
+    <k-draggable v-else :list="modules" :options="dragOptions" @sort="onSort" class="k-modules-list dense">
       <k-module-card v-for="module in modules" :key="module.id + ':' + module.template" :module="module"
         :expanded="expanded[module.id] === true" :loading="!!loadingModules[module.id]"
         :selected="selectedModule === module.id" :values="currentValues(module.id)" :page-url="pageUrl(module.id)"
@@ -697,6 +697,10 @@ export default {
 
 .k-module+.k-module {
   margin-block-start: var(--spacing-2);
+}
+
+.k-modules-list.dense .k-module + .k-module {
+  margin-block-start: 2px;
 }
 
 footer {
